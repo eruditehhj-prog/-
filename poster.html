@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>泉州美食</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f3e6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* 头部标题 */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            text-align: center;
+            padding: 20px 0;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #e63946;
+            margin-bottom: 10px;
+        }
+
+        .header .divider {
+            width: 100px;
+            height: 3px;
+            background: #e63946;
+            margin: 0 auto;
+        }
+
+        /* 滚动容器 */
+        .slider-container {
+            position: relative;
+            width: 100vw;
+            min-height: 100vh;
+            overflow: hidden;
+            padding: 120px 0 60px;
+        }
+
+        .slider {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        /* 幻灯片 */
+        .slide {
+            min-width: 100vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 40px;
+            position: relative;
+            gap: 30px;
+            height: calc(100vh - 180px);
+        }
+
+        /* 图片样式 */
+        .slide img {
+            width: auto;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* 图片信息 */
+        .slide-info {
+            position: static;
+            transform: none;
+            width: 50%;
+            max-width: 500px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+
+        .slide-info h2 {
+            text-align: center;
+        }
+
+        .slide-info p {
+            font-size: 1.5rem;
+            line-height: 1.5;
+            color: #555;
+        }
+
+        /* 控制按钮 */
+        .control-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid #e63946;
+            border-radius: 50%;
+            color: #e63946;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .control-btn:hover {
+            background: #e63946;
+            color: #fff;
+            border-color: #e63946;
+        }
+
+        .prev-btn {
+            left: 20px;
+        }
+
+        .next-btn {
+            right: 20px;
+        }
+
+        /* 指示器 */
+        .indicators {
+            position: absolute;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(230, 57, 70, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator.active {
+            background: #e63946;
+            width: 30px;
+            border-radius: 6px;
+        }
+
+        /* 页脚 */
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 10px 0;
+            background: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            font-size: 0.9rem;
+            z-index: 1000;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer p {
+            color: #555;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .slide {
+                flex-direction: column;
+                padding: 20px;
+                gap: 20px;
+            }
+
+            .slide img {
+                max-width: 100%;
+                max-height: 50vh;
+            }
+
+            .slide-info {
+                width: 100%;
+                text-align: center;
+            }
+
+            .slide-info h2 {
+                font-size: 1.8rem;
+            }
+
+            .slide-info p {
+                font-size: 1rem;
+            }
+
+            .control-btn {
+                width: 40px;
+                height: 40px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部 -->
+    <div class="header">
+        <h1>泉州美食</h1>
+        <div class="divider"></div>
+    </div>
+
+    <!-- 滚动容器 -->
+    <div class="slider-container">
+        <div class="slider">
+            <!-- 幻灯片 0：首页 -->
+            <div class="slide">
+                <img src="d:\常用\我的游戏\Poster\泉州美食\image_0.jpg" alt="泉州美食首页">
+                <div class="slide-info">
+                    <h2>泉州美食之旅</h2>
+                    <p>探索泉州地道美食，感受闽南独特风味。从传统卤面到姜母鸭，从烧肉粽到四果汤，每一道美食都承载着泉州的历史与文化。</p>
+                </div>
+            </div>
+
+            <!-- 幻灯片 1：水门国仔面线糊 -->
+            <div class="slide">
+                <img src="d:\常用\我的游戏\Poster\泉州美食\image_1.jpg" alt="水门国仔面线糊">
+                <div class="slide-info">
+                    <h2>水门国仔面线糊</h2>
+                    <p>老泉州人常来的面线糊店！面线细如发丝，汤底用大骨熬的🥢 油条记得泡三秒就吃，酥脆感刚好。</p>
+                </div>
+            </div>
+
+            <!-- 幻灯片 2：泮宫卤面 -->
+            <div class="slide">
+                <img src="d:\常用\我的游戏\Poster\泉州美食\image_2.jpg" alt="泮宫卤面">
+                <div class="slide-info">
+                    <h2>泮宫卤面</h2>
+                    <p>泉州卤面精髓在 "卤汁"！超浓郁的酱汁，面条吸满汤汁后软滑入味。一定要加炸醋肉和海蛎，醋肉的香酥中和卤面的绵密！</p>
+                </div>
+            </div>
+
+            <!-- 幻灯片 3：斯丹姜母鸭 -->
+            <div class="slide">
+                <img src="d:\常用\我的游戏\Poster\泉州美食\image_3.jpg" alt="斯丹姜母鸭">
+                <div class="slide-info">
+                    <h2>斯丹姜母鸭</h2>
+                    <p>泉州姜母鸭"干派"代表，用砂锅焖烧后焦香四溢~鸭肉不柴，姜香渗入骨髓，咸度适中带点甜~</p>
+                </div>
+            </div>
+
+            <!-- 幻灯片 4：侯阿婆烧肉粽 -->
+            <div class="slide">
+                <img src="d:\常用\我的游戏\Poster\泉州美食\image_4.jpg" alt="侯阿婆烧肉粽">
+                <div class="slide-info">
+                    <h2>侯阿婆烧肉粽</h2>
+                    <p>肉粽米粒油润不腻，内馅丰富，淋上花生酱和甜辣酱，咸甜交织，颠覆传统粽子认知，原来烧肉粽这么好吃！</p>
+                </div>
+            </div>
+
+            <!-- 幻灯片 5：吴氏手工麻糍 -->
+            <div class="slide">
+                <img src="d:\常用\我的游戏\Poster\泉州美食\image_5.jpg" alt="吴氏手工麻糍">
+                <div class="slide-info">
+                    <h2>吴氏手工麻糍</h2>
+                    <p>现包现卖，软糯不粘牙，花生和芝麻味都好吃🍡 建议当天吃完，放久了会硬。</p>
+                </div>
+            </div>
+
+            <!-- 幻灯片 6：庄阿姨芋头饼 -->
+            <div class="slide">
+                <img src="d:\常用\我的游戏\Poster\泉州美食\image_6.jpg" alt="庄阿姨芋头饼">
+                <div class="slide-info">
+                    <h2>庄阿姨芋头饼</h2>
+                    <p>这家芋头饼每天都排长队！芋头饼有咸甜两种口味，外皮酥脆，内馅厚实，芋泥控真的很爱！</p>
+                </div>
+            </div>
+
+            <!-- 幻灯片 7：桥仔头醋肉 -->
+            <div class="slide">
+                <img src="d:\常用\我的游戏\Poster\泉州美食\image_7.jpg" alt="桥仔头醋肉">
+                <div class="slide-info">
+                    <h2>桥仔头醋肉</h2>
+                    <p>醋肉是闽南经典的街头炸物。桥仔头醋肉的醋肉腌制得十分入味，现炸现卖，刚出锅的醋肉外酥里嫩~</p>
+                </div>
+            </div>
+
+            <!-- 幻灯片 8：远芳小笼包 -->
+            <div class="slide">
+                <img src="d:\常用\我的游戏\Poster\泉州美食\image_8.jpg" alt="远芳小笼包">
+                <div class="slide-info">
+                    <h2>远芳小笼包</h2>
+                    <p>开了很多年的老店，小笼包都是纯手工制作。外皮有嚼劲，肉馅又多又香又入味，记得要甜辣酱，蘸着吃更过瘾。</p>
+                </div>
+            </div>
+
+            <!-- 幻灯片 9：八芳林泉州菜馆 -->
+            <div class="slide">
+                <img src="d:\常用\我的游戏\Poster\泉州美食\image_9.jpg" alt="八芳林泉州菜馆">
+                <div class="slide-info">
+                    <h2>八芳林泉州菜馆</h2>
+                    <p>想吃泉州菜就来这，西街深巷里的本地菜馆。老三鲜量大食材新鲜，海蛎煎边缘焦脆~</p>
+                </div>
+            </div>
+
+            <!-- 幻灯片 10：安海五叔公土笋冻 -->
+            <div class="slide">
+                <img src="d:\常用\我的游戏\Poster\泉州美食\image_10.jpg" alt="安海五叔公土笋冻">
+                <div class="slide-info">
+                    <h2>安海五叔公土笋冻</h2>
+                    <p>非遗土笋冻，这个外观确实不好看，与酱料搭配吃起来还可以，咸辣味的果冻很特别！🐛 敢吃的朋友一定要试试～</p>
+                </div>
+            </div>
+
+            <!-- 幻灯片 11：皇叔四果汤 -->
+            <div class="slide">
+                <img src="d:\常用\我的游戏\Poster\泉州美食\image_11.jpg" alt="皇叔四果汤">
+                <div class="slide-info">
+                    <h2>皇叔四果汤</h2>
+                    <p>泉州人的夏天不能没有一碗四果汤或石花膏！小料种类很多，水果也很新鲜，芋泥绵密香甜，甜度适中，他们家还有炸物~</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 控制按钮 -->
+        <button class="control-btn prev-btn">←</button>
+        <button class="control-btn next-btn">→</button>
+
+        <!-- 指示器 -->
+        <div class="indicators"></div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer">
+        <p>&copy; 2026 黄泓晋 | 版权所有</p>
+    </div>
+
+    <script>
+        // 获取DOM元素
+        const slider = document.querySelector('.slider');
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.querySelector('.prev-btn');
+        const nextBtn = document.querySelector('.next-btn');
+        const indicatorsContainer = document.querySelector('.indicators');
+
+        // 初始化变量
+        let currentIndex = 0;
+        let slideWidth = slides[0].offsetWidth;
+        let intervalId;
+
+        // 创建指示器
+        function createIndicators() {
+            slides.forEach((_, index) => {
+                const indicator = document.createElement('div');
+                indicator.classList.add('indicator');
+                if (index === 0) {
+                    indicator.classList.add('active');
+                }
+                indicator.addEventListener('click', () => {
+                    goToSlide(index);
+                });
+                indicatorsContainer.appendChild(indicator);
+            });
+        }
+
+        // 更新指示器状态
+        function updateIndicators() {
+            const indicators = document.querySelectorAll('.indicator');
+            indicators.forEach((indicator, index) => {
+                if (index === currentIndex) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+        }
+
+        // 切换到指定幻灯片
+        function goToSlide(index) {
+            currentIndex = index;
+            slider.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+            updateIndicators();
+        }
+
+        // 下一张幻灯片
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % slides.length;
+            goToSlide(currentIndex);
+        }
+
+        // 上一张幻灯片
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + slides.length) % slides.length;
+            goToSlide(currentIndex);
+        }
+
+        // 开始自动播放
+        function startAutoPlay() {
+            intervalId = setInterval(nextSlide, 5000); // 5秒切换一次
+        }
+
+        // 停止自动播放
+        function stopAutoPlay() {
+            clearInterval(intervalId);
+        }
+
+        // 窗口大小改变时重新计算幻灯片宽度
+        window.addEventListener('resize', () => {
+            slideWidth = slides[0].offsetWidth;
+            goToSlide(currentIndex);
+        });
+
+        // 绑定事件监听器
+        prevBtn.addEventListener('click', prevSlide);
+        nextBtn.addEventListener('click', nextSlide);
+        slider.addEventListener('mouseenter', stopAutoPlay);
+        slider.addEventListener('mouseleave', startAutoPlay);
+
+        // 初始化
+        createIndicators();
+        startAutoPlay();
+    </script>
+</body>
+</html>
